@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "SleepExpert API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/health"
+      }
+    },
+    {
+      "name": "Predict Sleep Disorder",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/predict",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gender\": \"Male\",\n  \"age\": 27,\n  \"occupation\": \"Software Engineer\",\n  \"sleep_duration\": 6.1,\n  \"quality_of_sleep\": 6,\n  \"physical_activity\": 42,\n  \"stress_level\": 6,\n  \"bmi_category\": \"Overweight\",\n  \"blood_pressure\": \"126/83\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Get All Data",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/diagnosas"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
