@@ -28,15 +28,19 @@ Route::controller(DiagnosaController::class)->group(function () {
     Route::delete('/diagnosa/{id}', 'destroy')->name('diagnosa.destroy');
 });
 
-// Untuk sementara, tambahkan route auth dummy
+// 1. Tampilkan Halaman Login
 Route::get('/login', function () {
-    return redirect('/')->with('info', 'Fitur login akan tersedia setelah instalasi Laravel Breeze');
+    // Pastikan file ada di resources/views/auth/login.blade.php
+    return view('auth.login'); 
 })->name('login');
 
+// 2. Tampilkan Halaman Register
 Route::get('/register', function () {
-    return redirect('/')->with('info', 'Fitur registrasi akan tersedia setelah instalasi Laravel Breeze');
+    // Pastikan file ada di resources/views/auth/register.blade.php
+    return view('auth.register'); 
 })->name('register');
 
+// 3. Dummy Logout (Biar ga error kalau kepencet)
 Route::post('/logout', function () {
-    return redirect('/')->with('info', 'Anda telah logout');
+    return redirect('/');
 })->name('logout');
