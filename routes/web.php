@@ -10,19 +10,22 @@ use App\Http\Controllers\DiagnosaController;
 |--------------------------------------------------------------------------
 */
 
-
-
 // Halaman Publik
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/tentang', [HomeController::class, 'tentang'])->name('tentang');
 Route::get('/kontak', [HomeController::class, 'kontak'])->name('kontak');
 
-// Diagnosa Routes
+// Diagnosa Routes - URUTAN PENTING!
 Route::controller(DiagnosaController::class)->group(function () {
     Route::get('/diagnosa', 'index')->name('diagnosa.index');
     Route::post('/diagnosa', 'store')->name('diagnosa.store');
+    
+    // HISTORY HARUS SEBELUM SHOW!
+    Route::get('/diagnosa/history', 'history')->name('diagnosa.history');
+    
+    // SHOW SETELAH HISTORY
     Route::get('/diagnosa/{id}', 'show')->name('diagnosa.show');
-    Route::get('/history', 'history')->name('diagnosa.history');
+    Route::delete('/diagnosa/{id}', 'destroy')->name('diagnosa.destroy');
 });
 
 // Untuk sementara, tambahkan route auth dummy
@@ -37,16 +40,3 @@ Route::get('/register', function () {
 Route::post('/logout', function () {
     return redirect('/')->with('info', 'Anda telah logout');
 })->name('logout');
-// Halaman Publik
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/tentang', [HomeController::class, 'tentang'])->name('tentang');
-Route::get('/kontak', [HomeController::class, 'kontak'])->name('kontak');
-
-// Diagnosa Routes
-Route::controller(DiagnosaController::class)->group(function () {
-    Route::get('/diagnosa', 'index')->name('diagnosa.index');
-    Route::post('/diagnosa', 'store')->name('diagnosa.store');
-    Route::get('/diagnosa/{id}', 'show')->name('diagnosa.show');
-    Route::get('/history', 'history')->name('diagnosa.history');
-    Route::delete('/diagnosa/{id}', 'destroy')->name('diagnosa.destroy'); // Tambah route delete
-});

@@ -31,7 +31,7 @@
                             </h4>
                             
                             <div class="row g-3">
-                                <!-- Nama -->
+                                <!-- 1. Nama -->
                                 <div class="col-md-6">
                                     <label for="nama_pasien" class="form-label fw-semibold">
                                         Nama Lengkap <span class="text-danger">*</span>
@@ -44,7 +44,7 @@
                                            placeholder="Masukkan nama lengkap">
                                 </div>
                                 
-                                <!-- Gender -->
+                                <!-- 2. Gender -->
                                 <div class="col-md-6">
                                     <label class="form-label fw-semibold">
                                         Jenis Kelamin <span class="text-danger">*</span>
@@ -75,7 +75,7 @@
                                     </div>
                                 </div>
                                 
-                                <!-- Usia -->
+                                <!-- 3. Usia -->
                                 <div class="col-md-6">
                                     <label for="age" class="form-label fw-semibold">
                                         Usia (tahun) <span class="text-danger">*</span>
@@ -90,7 +90,7 @@
                                            placeholder="Contoh: 27">
                                 </div>
                                 
-                                <!-- Pekerjaan -->
+                                <!-- 4. Pekerjaan -->
                                 <div class="col-md-6">
                                     <label for="occupation" class="form-label fw-semibold">
                                         Pekerjaan <span class="text-danger">*</span>
@@ -112,7 +112,7 @@
                             </h4>
                             
                             <div class="row g-3">
-                                <!-- Durasi Tidur -->
+                                <!-- 5. Durasi Tidur -->
                                 <div class="col-md-6">
                                     <label for="sleep_duration" class="form-label fw-semibold">
                                         Durasi Tidur (jam/hari) <span class="text-danger">*</span>
@@ -130,7 +130,7 @@
                                     <div class="form-text">Rentang normal: 7-9 jam per hari</div>
                                 </div>
                                 
-                                <!-- Kualitas Tidur -->
+                                <!-- 6. Kualitas Tidur -->
                                 <div class="col-md-6">
                                     <label for="quality_of_sleep" class="form-label fw-semibold">
                                         Kualitas Tidur (1-10) <span class="text-danger">*</span>
@@ -153,14 +153,14 @@
                             </div>
                         </div>
                         
-                        <!-- Gaya Hidup -->
+                        <!-- Gaya Hidup & Kesehatan -->
                         <div class="mb-5">
                             <h4 class="mb-4 border-bottom pb-2">
                                 <i class="bi bi-heart-pulse me-2"></i> Gaya Hidup & Kesehatan
                             </h4>
                             
                             <div class="row g-3">
-                                <!-- Aktivitas Fisik -->
+                                <!-- 7. Aktivitas Fisik -->
                                 <div class="col-md-6">
                                     <label for="physical_activity" class="form-label fw-semibold">
                                         Aktivitas Fisik (menit/hari) <span class="text-danger">*</span>
@@ -171,12 +171,13 @@
                                            id="physical_activity" 
                                            name="physical_activity" 
                                            min="0" 
+                                           max="1440"
                                            required
                                            placeholder="Contoh: 45">
                                     <div class="form-text">Rekomendasi: minimal 30 menit per hari</div>
                                 </div>
                                 
-                                <!-- Tingkat Stres -->
+                                <!-- 8. Tingkat Stres -->
                                 <div class="col-md-6">
                                     <label for="stress_level" class="form-label fw-semibold">
                                         Tingkat Stres (1-10) <span class="text-danger">*</span>
@@ -197,7 +198,7 @@
                                     </div>
                                 </div>
                                 
-                                <!-- Kategori BMI -->
+                                <!-- 9. Kategori BMI -->
                                 <div class="col-md-6">
                                     <label for="bmi_category" class="form-label fw-semibold">
                                         Kategori BMI <span class="text-danger">*</span>
@@ -211,7 +212,7 @@
                                     </select>
                                 </div>
                                 
-                                <!-- Tekanan Darah -->
+                                <!-- 10. Tekanan Darah -->
                                 <div class="col-md-6">
                                     <label for="blood_pressure" class="form-label fw-semibold">
                                         Tekanan Darah <span class="text-danger">*</span>
@@ -226,6 +227,98 @@
                                            placeholder="Contoh: 120/80">
                                     <div class="form-text">Normal: 120/80 mmHg atau kurang</div>
                                 </div>
+                            </div>
+                            
+                            <!-- 12 FEATURES UNTUK MODEL AI -->
+                            <div class="row g-3 mt-4">
+                                <!-- 11. Detak Jantung -->
+                                <div class="col-md-6">
+                                    <label for="heart_rate" class="form-label fw-semibold">
+                                        Detak Jantung (bpm) <span class="text-danger">*</span>
+                                        <small class="text-muted d-block">Denyut jantung per menit saat istirahat</small>
+                                    </label>
+                                    <input type="number" 
+                                           class="form-control" 
+                                           id="heart_rate" 
+                                           name="heart_rate" 
+                                           required
+                                           min="30" 
+                                           max="200" 
+                                           value="70"
+                                           placeholder="Contoh: 70">
+                                    <div class="form-text">Normal: 60-100 bpm</div>
+                                </div>
+                                
+                                <!-- 12. Langkah Harian -->
+                                <div class="col-md-6">
+                                    <label for="daily_steps" class="form-label fw-semibold">
+                                        Langkah Harian <span class="text-danger">*</span>
+                                        <small class="text-muted d-block">Jumlah langkah per hari</small>
+                                    </label>
+                                    <input type="number" 
+                                           class="form-control" 
+                                           id="daily_steps" 
+                                           name="daily_steps" 
+                                           required
+                                           min="0" 
+                                           value="8000"
+                                           placeholder="Contoh: 8000">
+                                    <div class="form-text">Target sehat: 7.000-10.000 langkah/hari</div>
+                                </div>
+                                
+                                <!-- HAPUS FIELD INI (bukan bagian 12 variabel):
+                                <div class="col-md-6">
+                                    <label for="exercise" class="form-label fw-semibold">
+                                        Level Olahraga (0-10) <span class="text-danger">*</span>
+                                        <small class="text-muted d-block">0 = tidak olahraga, 10 = sangat aktif</small>
+                                    </label>
+                                    <input type="range" 
+                                           class="form-range" 
+                                           id="exercise" 
+                                           name="exercise" 
+                                           min="0" 
+                                           max="10" 
+                                           value="3"
+                                           oninput="updateExerciseValue(this.value)">
+                                    <div class="d-flex justify-content-between">
+                                        <small>Pasif</small>
+                                        <span id="exerciseValue" class="fw-bold">3</span>
+                                        <small>Aktif</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="caffeine_intake" class="form-label fw-semibold">
+                                        Konsumsi Kafein (gelas/hari)
+                                        <small class="text-muted d-block">Kopi, teh, minuman energi</small>
+                                    </label>
+                                    <input type="number" 
+                                           class="form-control" 
+                                           id="caffeine_intake" 
+                                           name="caffeine_intake" 
+                                           min="0" 
+                                           max="20" 
+                                           value="2"
+                                           placeholder="Contoh: 2">
+                                    <div class="form-text">Rekomendasi: maksimal 3-4 gelas/hari</div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="alcohol_consumption" class="form-label fw-semibold">
+                                        Konsumsi Alkohol (gelas/minggu)
+                                        <small class="text-muted d-block">Minuman beralkohol</small>
+                                    </label>
+                                    <input type="number" 
+                                           class="form-control" 
+                                           id="alcohol_consumption" 
+                                           name="alcohol_consumption" 
+                                           min="0" 
+                                           max="20" 
+                                           value="1"
+                                           placeholder="Contoh: 1">
+                                    <div class="form-text">Batasan sehat: ≤7 gelas/minggu</div>
+                                </div>
+                                -->
                             </div>
                         </div>
                         
@@ -252,7 +345,7 @@
                     <div>
                         <h5 class="alert-heading">Perhatian</h5>
                         <p class="mb-0">
-                            Hasil diagnosa ini merupakan prediksi berdasarkan sistem pakar dan <strong>bukan pengganti diagnosis medis</strong>. 
+                            Hasil diagnosa ini merupakan prediksi berdasarkan <strong>model Machine Learning AI</strong> dan <strong>bukan pengganti diagnosis medis</strong>. 
                             Konsultasikan dengan dokter untuk diagnosis yang akurat dan penanganan yang tepat.
                         </p>
                     </div>
@@ -274,6 +367,11 @@
         document.getElementById('stressValue').textContent = value;
     }
     
+    // HAPUS fungsi ini karena field exercise sudah dihapus
+    // function updateExerciseValue(value) {
+    //     document.getElementById('exerciseValue').textContent = value;
+    // }
+    
     // Validasi form sebelum submit
     document.getElementById('diagnosaForm').addEventListener('submit', function(e) {
         const bloodPressure = document.getElementById('blood_pressure').value;
@@ -283,7 +381,41 @@
             e.preventDefault();
             alert('Format tekanan darah tidak valid. Gunakan format: angka/angka (contoh: 120/80)');
             document.getElementById('blood_pressure').focus();
+            return false;
         }
+        
+        // Validasi untuk field baru
+        const heartRate = document.getElementById('heart_rate').value;
+        if (heartRate < 30 || heartRate > 200) {
+            e.preventDefault();
+            alert('Detak jantung harus antara 30-200 bpm');
+            document.getElementById('heart_rate').focus();
+            return false;
+        }
+        
+        const dailySteps = document.getElementById('daily_steps').value;
+        if (dailySteps < 0) {
+            e.preventDefault();
+            alert('Langkah harian tidak boleh negatif');
+            document.getElementById('daily_steps').focus();
+            return false;
+        }
+        
+        // Validasi gender (pastikan dipilih)
+        const genderSelected = document.querySelector('input[name="gender"]:checked');
+        if (!genderSelected) {
+            e.preventDefault();
+            alert('Pilih jenis kelamin terlebih dahulu');
+            return false;
+        }
+        
+        // Tampilkan loading
+        const submitBtn = this.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i> Memproses dengan AI...';
+        submitBtn.disabled = true;
+        
+        // Tampilkan notifikasi bahwa sedang menggunakan model AI
+        alert('Sistem sedang menganalisa dengan model Machine Learning AI. Harap tunggu...');
     });
 </script>
 @endpush
