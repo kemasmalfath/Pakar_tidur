@@ -21,7 +21,7 @@
                 <p class="lead text-muted">Hasil analisa gangguan tidur berdasarkan data yang Anda berikan</p>
             </div>
 
-            <!-- Alert Component -->
+            <!-- Alert Component (flash message) -->
             @include('components.alert')
 
             <!-- Card Hasil Utama -->
@@ -198,7 +198,8 @@
                     @endphp
 
                     <div class="text-center mb-5">
-                        <div class="alert alert-{{ $color }} border-0 py-4">
+                        {{-- DI SINI DIUBAH: tidak pakai class "alert" lagi --}}
+                        <div class="result-card result-card-{{ $color }} py-4">
                             <div class="d-flex flex-column align-items-center">
 
                                 <i class="bi {{ $icon }}" style="font-size: 4rem;"></i>
@@ -434,6 +435,28 @@
 
     .badge.bg-pink {
         background-color: #e83e8c;
+    }
+
+    /* Kartu hasil utama (pengganti .alert) */
+    .result-card {
+        border-radius: 1rem;
+        padding: 2.5rem 1.5rem;
+    }
+
+    .result-card-warning {
+        background-color: #fff3cd; /* mirip alert-warning */
+    }
+
+    .result-card-danger {
+        background-color: #f8d7da; /* mirip alert-danger */
+    }
+
+    .result-card-success {
+        background-color: #d1e7dd; /* mirip alert-success */
+    }
+
+    .result-card-secondary {
+        background-color: #e2e3e5; /* mirip alert-secondary */
     }
 </style>
 @endpush

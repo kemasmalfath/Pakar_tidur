@@ -22,9 +22,19 @@ class DiagnosaController extends Controller
      */
     public function index()
     {
+        // DAFTAR PEKERJAAN DISESUAIKAN DENGAN MODEL/DATASET
         $occupations = [
-            'Software Engineer', 'Doctor', 'Nurse', 'Teacher', 'Student',
-            'Business Owner', 'Freelancer', 'Government Employee', 'Retired', 'Other'
+            'Doctor',
+            'Nurse',
+            'Software Engineer',
+            'Engineer',
+            'Teacher',
+            'Scientist',
+            'Accountant',
+            'Lawyer',
+            'Sales Representative',
+            'Salesperson',
+            'Manager',
         ];
         
         $bmiCategories = ['Normal', 'Overweight', 'Obese', 'Underweight'];
