@@ -1,17 +1,14 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
     <div class="container">
-        <!-- Brand/Logo -->
         <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
             <i class="bi bi-moon-stars-fill me-2" style="color: #4361ee; font-size: 1.5rem;"></i>
             <span class="fw-bold">SleepExpert</span>
         </a>
         
-        <!-- Mobile Toggle Button -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
         
-        <!-- Navbar Items -->
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
@@ -29,17 +26,16 @@
                         <i class="bi bi-clock-history me-1"></i> Riwayat
                     </a>
                 </li>
+                
                 <li class="nav-item">
-                    <a class="nav-link" href="#tentang">
+                    <a class="nav-link {{ request()->routeIs('tentang') ? 'active fw-semibold' : '' }}" href="{{ route('tentang') }}">
                         <i class="bi bi-info-circle me-1"></i> Tentang
                     </a>
                 </li>
             </ul>
             
-            <!-- Authentication Links (Placeholder - nanti diisi dengan Breeze) -->
             <div class="d-flex">
                 @auth
-                    <!-- Jika user sudah login -->
                     <div class="dropdown">
                         <a class="btn btn-outline-primary dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
                             <i class="bi bi-person-circle me-2"></i>
@@ -60,7 +56,6 @@
                         </ul>
                     </div>
                 @else
-                    <!-- Jika user belum login -->
                     <a href="{{ route('login') }}" class="btn btn-outline-primary me-2">
                         <i class="bi bi-box-arrow-in-right me-1"></i> Login
                     </a>

@@ -44,3 +44,7 @@ Route::get('/register', function () {
 Route::post('/logout', function () {
     return redirect('/');
 })->name('logout');
+
+Route::get('/tentang', function () {
+    return view('tentang');
+})->name('tentang');
